@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#080b10">
+    <title>Llama Snoop</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <div class="mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div>
+            <p class="eyebrow">INFERENCE MONITOR</p>
+            <h1>LLAMA <em>SNOOP</em></h1>
+          </div>
+        </div>
+        <div class="top-actions">
+          <span class="privacy-chip">READ ONLY · LOOPBACK</span>
+          <button id="pause" class="button" aria-pressed="false" type="button">Pause</button>
+        </div>
+      </header>
+      <section id="banner" role="status">
+        <strong id="source">CONNECTING</strong>
+        <span id="detail">Waiting for the local dashboard.</span>
+      </section>
+      <noscript>Enable JavaScript to draw the charts.</noscript>
+      <div class="hero-grid">
+        <article class="panel">
+          <h2>Generation <span class="push">TOKENS / SEC</span></h2>
+          <div class="reading"><strong id="decode">—</strong><span id="decodePeak"></span></div>
+          <canvas id="decodeChart" role="img" aria-label="Recent generation throughput"></canvas>
+          <div class="chart-label"><span>OUTPUT RATE</span><span>NOW</span></div>
+        </article>
+        <article class="panel">
+          <h2>Input evaluation <span class="push">TOKENS / SEC</span></h2>
+          <div class="reading"><strong id="prefill">—</strong><span id="prefillPeak"></span></div>
+          <canvas id="prefillChart" role="img" aria-label="Recent input evaluation throughput"></canvas>
+          <div class="chart-label"><span>INPUT RATE</span><span>NOW</span></div>
+        </article>
+      </div>
+      <section class="stat-strip" aria-label="Request counts and token totals">
+        <article><span>IN PROGRESS</span><strong id="active">—</strong><small>active requests</small></article>
+        <article><span>DEFERRED</span><strong id="queued">—</strong><small>waiting requests</small></article>
+        <article><span>GENERATED</span><strong id="generated">—</strong><small>total output tokens</small></article>
+        <article><span>EVALUATED</span><strong id="evaluated">—</strong><small>total input tokens</small></article>
+      </section>
+      <article class="panel cache">
+        <h2>KV cache <span class="push" id="cached">—</span></h2>
+        <div class="cache-row">
+          <progress id="meter" max="1" value="0" aria-label="KV cache usage"></progress>
+          <strong id="cache">—</strong>
+        </div>
+      </article>
+      <footer>
+        <p id="caption">Up to 60 samples · Independent chart scales</p>
+        <p class="push" id="updated"></p>
+      </footer>
+    </main>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

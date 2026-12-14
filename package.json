@@ -1,0 +1,15 @@
+{
+  "name": "llama-snoop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline llama.cpp performance dashboard with a simulated workload and optional local aggregate metrics.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/app.js",
+    "test": "node --test test.js"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}
